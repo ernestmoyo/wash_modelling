@@ -1,0 +1,67 @@
+# DarWASH Risk -- Default Configuration for Dar es Salaam
+# ========================================================
+# Copy this file and adjust paths to match your local data layout.
+
+spatial:
+  unit: ward                    # 'ward' or 'grid'
+  crs: "EPSG:32737"            # UTM Zone 37S (Dar es Salaam)
+  grid_resolution_m: 500        # Only used if unit='grid'
+
+data:
+  ward_boundaries:
+    path: "data/raw/dar_wards.gpkg"
+    format: gpkg
+    ward_id_column: ward_id
+
+  water_service:
+    path: "data/raw/water_service.csv"
+    format: csv
+    ward_id_column: ward_id
+
+  sanitation:
+    path: "data/raw/sanitation.csv"
+    format: csv
+    ward_id_column: ward_id
+
+  settlement:
+    path: "data/raw/settlement.csv"
+    format: csv
+    ward_id_column: ward_id
+
+  health_outcomes:
+    path: "data/raw/health_diarrhoea.csv"
+    format: csv
+    ward_id_column: ward_id
+
+  environment:
+    path: "data/raw/flood_zones.csv"
+    format: csv
+    ward_id_column: ward_id
+
+covariates:
+  variables:
+    - continuity_hours
+    - piped_coverage
+    - improved_sanitation_share
+    - fsm_access_score
+    - informal_settlement
+    - log_population_density
+    - flood_prone
+  standardise: true
+  imputation: spatial_mean       # 'spatial_mean', 'median', or 'none'
+
+model:
+  mode: B                        # 'A' (health-data driven) or 'B' (latent index)
+  spatial_prior: bym2            # 'icar' or 'bym2'
+  likelihood: negbin             # 'poisson' or 'negbin' (Mode A only)
+  chains: 4
+  warmup: 1000
+  samples: 1000
+  backend: pymc                  # 'pymc' or 'cmdstanpy'
+
+export:
+  formats:
+    - geojson
+    - csv
+  output_dir: "outputs/"
+  risk_scale: minmax             # 'minmax' or 'percentile'
