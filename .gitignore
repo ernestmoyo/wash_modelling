@@ -44,11 +44,17 @@ data/external/
 !data/raw/.gitkeep
 !data/external/.gitkeep
 
+# Keep simulated demo data (committed for reproducibility)
+!data/simulated/**
+
+# Keep output results (committed for demonstration)
+!outputs/**
+
 # Keep test data
 !tests/test_data/**
 
-# Outputs
-outputs/
+# Outputs (but keep committed demo outputs via !outputs/** above)
+# outputs/
 
 # OS
 .DS_Store
@@ -69,3 +75,7 @@ coverage.xml
 
 # mypy
 .mypy_cache/
+
+# Pip artifacts installed into project root
+pyvenv.cfg
+Lib/

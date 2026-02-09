@@ -1,0 +1,89 @@
+ward_id,ward_name,district,risk_score,risk_rank,risk_category,primary_driver,continuity_hours,piped_coverage,improved_sanitation_share,fsm_access_score,informal_settlement,log_population_density,flood_prone,diarrhoea_rate_per_1000
+DSM_069,Mbagala Kuu South,Kigamboni,100.0,1,very_high,improved_sanitation_share,6.7,0.1,0.152,0.4,1,10.31606067210367,0.494,25.1
+DSM_047,Charambe,Temeke,91.88,2,very_high,continuity_hours,3.7,0.1,0.171,0.546,1,10.001385290812587,0.467,23.0
+DSM_005,Jangwani,Ilala,87.55,3,very_high,flood_prone,7.4,0.271,0.284,0.263,1,10.079958695651907,0.752,18.3
+DSM_081,Mburahati,Ubungo,87.24,4,very_high,improved_sanitation_share,6.1,0.226,0.17,0.0,1,10.141874333263031,0.277,22.6
+DSM_080,Mbezi East,Ubungo,86.1,5,very_high,improved_sanitation_share,6.4,0.208,0.209,0.2,1,10.394610344026251,0.303,20.5
+DSM_006,Kariakoo,Ilala,82.25,6,very_high,flood_prone,6.0,0.198,0.639,0.201,1,10.057495365015475,0.584,20.1
+DSM_078,Makuburi East,Ubungo,80.5,7,very_high,continuity_hours,3.4,0.281,0.299,0.091,1,10.528409424100508,0.316,17.6
+DSM_071,Somangila South,Kigamboni,79.7,8,high,continuity_hours,5.0,0.259,0.359,0.6,1,10.493632545506374,0.305,20.3
+DSM_073,Vijibweni South,Kigamboni,79.29,9,high,improved_sanitation_share,7.4,0.218,0.186,0.014,1,9.772923182515012,0.321,21.2
+DSM_035,Manzese,Kinondoni,78.98,10,high,flood_prone,7.2,0.268,0.428,0.466,1,10.264059891753556,0.527,18.3
+DSM_085,Ubungo,Ubungo,78.89,11,high,continuity_hours,4.5,0.1,0.383,0.045,1,10.206735348092,0.215,19.9
+DSM_034,Makurumla,Kinondoni,78.19,12,high,flood_prone,7.7,0.214,0.61,0.541,1,10.32554753421613,0.576,17.7
+DSM_075,Kibamba East,Ubungo,77.76,13,high,piped_coverage,5.5,0.1,0.197,0.294,1,10.177552329028725,0.252,17.6
+DSM_036,Mbezi,Kinondoni,77.14,14,high,continuity_hours,5.4,0.114,0.217,0.348,1,10.14800112958653,0.411,15.0
+DSM_043,Tandale,Kinondoni,76.8,15,high,continuity_hours,6.6,0.253,0.39,0.508,1,10.360722508129042,0.436,16.8
+DSM_083,Saranga,Ubungo,76.4,16,high,continuity_hours,4.3,0.236,0.469,0.158,1,10.015431350758112,0.304,20.5
+DSM_015,Segerea,Ilala,76.26,17,high,flood_prone,5.5,0.194,0.42,0.828,1,10.134837340397437,0.686,15.8
+DSM_060,Sandali,Temeke,75.55,18,high,flood_prone,8.6,0.291,0.407,0.231,1,10.562457281294487,0.578,13.9
+DSM_053,Makangarawe,Temeke,75.38,19,high,improved_sanitation_share,9.8,0.296,0.153,0.4,1,10.436113806260972,0.505,14.6
+DSM_044,Azimio,Temeke,74.58,20,high,improved_sanitation_share,9.5,0.429,0.152,0.1,1,10.603734470211297,0.303,15.3
+DSM_067,Kisarawe,Kigamboni,73.64,21,high,piped_coverage,6.3,0.172,0.304,0.595,1,10.346087867306553,0.25,17.6
+DSM_072,Tungi,Kigamboni,73.64,21,high,continuity_hours,5.3,0.201,0.472,0.0,1,10.353160915308612,0.121,18.6
+DSM_022,Goba,Kinondoni,73.27,23,high,continuity_hours,5.6,0.17,0.462,0.656,1,10.368133102880323,0.373,15.9
+DSM_066,Kibada,Kigamboni,73.25,24,high,continuity_hours,6.4,0.208,0.714,0.13,1,10.027164297229726,0.36,19.6
+DSM_084,Sinza East,Ubungo,72.92,25,high,fsm_access_score,8.3,0.339,0.496,0.0,1,9.904886573449835,0.41,19.3
+DSM_070,Pemba Mnazi South,Kigamboni,72.85,26,high,continuity_hours,4.7,0.19,0.485,0.232,1,10.606461293913808,0.182,16.9
+DSM_086,Mabibo,Ubungo,72.54,27,high,continuity_hours,6.3,0.24,0.42,0.108,1,10.007892611890918,0.32,17.0
+DSM_021,Bunju,Kinondoni,72.01,28,high,piped_coverage,7.4,0.217,0.332,0.677,1,9.971940278170571,0.455,17.3
+DSM_033,Makuburi,Kinondoni,70.77,29,high,flood_prone,6.3,0.202,0.303,0.952,1,10.381955260193992,0.53,13.2
+DSM_031,Magomeni,Kinondoni,69.73,30,high,flood_prone,8.6,0.41,0.44,0.234,1,10.2906868518374,0.443,15.8
+DSM_030,Kwembe,Kinondoni,69.62,31,high,improved_sanitation_share,7.5,0.185,0.194,0.903,1,10.26496594143918,0.449,14.7
+DSM_068,Kimbiji,Kigamboni,69.22,32,high,improved_sanitation_share,10.0,0.289,0.207,0.0,1,10.458779721372386,0.24,13.9
+DSM_058,Mtoni,Temeke,68.2,33,high,improved_sanitation_share,8.3,0.288,0.224,0.129,1,10.455618254118846,0.279,14.1
+DSM_042,Sinza,Kinondoni,68.12,34,high,piped_coverage,6.6,0.133,0.811,0.683,1,10.541227725824335,0.509,14.5
+DSM_051,Kisarawe II,Temeke,68.03,35,high,piped_coverage,8.4,0.282,0.398,0.408,1,10.491690797323463,0.422,13.8
+DSM_040,Mwananyamala,Kinondoni,67.78,36,high,improved_sanitation_share,7.8,0.182,0.205,0.268,1,10.23311498829311,0.37,14.2
+DSM_082,Msewe,Ubungo,67.26,37,high,improved_sanitation_share,6.5,0.254,0.215,0.4,1,9.741850586935007,0.147,17.8
+DSM_020,Vingunguti,Ilala,65.02,38,high,piped_coverage,6.9,0.183,0.315,0.312,1,9.778604370389438,0.359,15.4
+DSM_057,Mjimwema,Temeke,64.99,39,high,fsm_access_score,8.3,0.303,0.431,0.236,1,10.308885991755306,0.206,16.2
+DSM_064,Toangoma,Temeke,64.94,40,high,improved_sanitation_share,6.8,0.352,0.158,0.4,1,9.387649386946594,0.389,16.4
+DSM_038,Mikocheni,Kinondoni,63.13,41,high,improved_sanitation_share,8.0,0.243,0.21,0.509,1,10.064074617184076,0.32,14.4
+DSM_046,Chang'ombe,Temeke,60.49,42,high,fsm_access_score,9.4,0.408,0.455,0.092,1,10.12874885982134,0.356,14.4
+DSM_017,Ukonga,Ilala,60.2,43,high,improved_sanitation_share,10.6,0.354,0.191,0.263,1,10.128828687393826,0.453,12.0
+DSM_003,Gerezani,Ilala,59.67,44,moderate,continuity_hours,5.7,0.252,0.493,0.233,1,9.714986944665458,0.489,13.6
+DSM_016,Tabata,Ilala,59.55,45,moderate,improved_sanitation_share,8.2,0.321,0.348,0.95,1,10.178312322985352,0.333,14.3
+DSM_065,Vijibweni,Temeke,59.21,46,moderate,fsm_access_score,9.9,0.3,0.347,0.154,1,10.187462763056583,0.221,15.0
+DSM_010,Kipawa,Ilala,58.3,47,moderate,flood_prone,10.2,0.167,0.394,0.734,1,9.58623934448258,0.639,12.3
+DSM_048,Keko,Temeke,58.15,48,moderate,piped_coverage,9.4,0.257,0.457,0.4,1,10.264826602601737,0.318,13.6
+DSM_023,Hananasif,Kinondoni,57.74,49,moderate,improved_sanitation_share,9.8,0.333,0.267,0.55,1,10.342193994424095,0.434,11.1
+DSM_025,Kibamba,Kinondoni,56.54,50,moderate,flood_prone,9.0,0.278,0.738,0.23,1,10.28442086845496,0.444,11.5
+DSM_062,Tandika,Temeke,46.95,51,moderate,informal_settlement,8.9,0.348,0.835,0.346,1,10.549071316164463,0.277,11.1
+DSM_056,Miburani,Temeke,39.71,52,low,fsm_access_score,9.8,0.51,0.826,0.147,0,10.010366914163225,0.275,10.4
+DSM_054,Mbagala,Temeke,38.76,53,low,flood_prone,11.6,0.415,0.863,0.639,1,10.4376683094997,0.458,9.2
+DSM_052,Kurasini,Temeke,33.61,54,low,log_population_density,11.2,0.621,0.702,0.6,0,10.516264888585782,0.27,7.4
+DSM_079,Makurumla East,Ubungo,32.05,55,low,log_population_density,10.2,0.544,0.676,0.6,0,10.23631028065218,0.086,8.8
+DSM_007,Kata,Ilala,31.49,56,low,fsm_access_score,12.4,0.664,0.663,0.438,0,9.934937768809375,0.346,7.4
+DSM_014,Pugu,Ilala,30.69,57,low,fsm_access_score,12.8,0.708,0.55,0.41,0,10.059336788998968,0.194,8.0
+DSM_076,Kimara East,Ubungo,29.75,58,low,log_population_density,12.9,0.485,0.616,0.705,0,10.094851437314311,0.163,8.6
+DSM_029,Kunduchi,Kinondoni,28.61,59,low,continuity_hours,9.4,0.571,0.671,0.942,0,9.961614941212737,0.229,8.9
+DSM_026,Kigogo,Kinondoni,28.48,60,low,flood_prone,13.5,0.761,0.773,0.545,0,10.057495365015475,0.558,7.4
+DSM_077,Kwembe East,Ubungo,27.28,61,low,log_population_density,12.3,0.629,0.637,0.658,0,10.096460514505221,0.18,7.5
+DSM_063,Temeke,Temeke,26.22,62,low,log_population_density,11.5,0.58,0.806,0.6,0,10.196306409093062,0.195,9.0
+DSM_037,Mbweni,Kinondoni,24.09,63,low,informal_settlement,11.5,0.556,0.658,0.92,0,9.640302951684735,0.258,8.5
+DSM_024,Kawe,Kinondoni,23.58,64,low,flood_prone,14.2,0.659,0.753,0.892,0,10.035217323214022,0.35,6.9
+DSM_039,Msasani,Kinondoni,23.53,65,low,log_population_density,14.1,0.644,0.642,0.718,0,10.095965689539453,0.159,7.4
+DSM_011,Kitunda,Ilala,23.36,66,low,flood_prone,9.3,0.501,0.776,0.921,0,9.540794536271832,0.363,7.9
+DSM_074,Goba East,Ubungo,23.18,67,low,informal_settlement,13.3,0.676,0.77,0.673,0,9.852246888342531,0.222,8.7
+DSM_001,Buguruni,Ilala,23.09,68,low,flood_prone,11.0,0.536,0.765,0.537,0,9.248117736310213,0.341,7.9
+DSM_055,Mbagala Kuu,Temeke,18.78,69,very_low,informal_settlement,12.9,0.643,0.658,0.6,0,9.371523409567573,0.22,7.7
+DSM_045,Chamazi,Temeke,17.43,70,very_low,log_population_density,13.5,0.763,0.865,0.828,0,10.165967194962711,0.294,7.5
+DSM_004,Ilala,Ilala,16.84,71,very_low,flood_prone,13.1,0.541,0.887,0.61,0,9.407222080101468,0.358,7.2
+DSM_032,Makongo,Kinondoni,16.45,72,very_low,log_population_density,13.8,0.648,0.71,0.842,0,10.110217128582082,0.243,5.8
+DSM_008,Kisutu,Ilala,15.75,73,very_low,flood_prone,13.9,0.672,0.767,0.726,0,9.969415732650235,0.389,6.3
+DSM_061,Somangila,Temeke,15.19,74,very_low,log_population_density,14.3,0.788,0.653,0.667,0,10.360342617026589,0.144,6.2
+DSM_049,Kibada,Temeke,15.03,75,very_low,log_population_density,12.1,0.754,0.627,0.629,0,10.178122378638475,0.0,6.7
+DSM_087,Manzese East,Ubungo,14.23,76,very_low,log_population_density,10.3,0.587,0.871,0.6,0,10.169767218727474,0.0,7.2
+DSM_013,Msongola,Ilala,13.9,77,very_low,informal_settlement,12.0,0.609,0.686,0.868,0,9.860788798003012,0.321,5.4
+DSM_088,River Mpiji,Ubungo,13.85,78,very_low,log_population_density,15.9,0.727,0.566,0.6,0,10.191032115533917,0.157,6.5
+DSM_002,Chanika,Ilala,13.82,79,very_low,informal_settlement,12.5,0.642,0.633,0.878,0,9.30383071506352,0.279,6.3
+DSM_027,Kimara,Kinondoni,13.64,80,very_low,fsm_access_score,15.1,0.803,0.615,0.487,0,9.593150789519541,0.298,6.0
+DSM_012,Mchafukoge,Ilala,13.22,81,very_low,flood_prone,15.4,0.721,0.741,0.889,0,9.56416124693201,0.537,6.6
+DSM_009,Kivukoni,Ilala,12.96,82,very_low,informal_settlement,13.3,0.59,0.597,0.863,0,9.889743534743868,0.27,5.4
+DSM_019,Upanga Mashariki,Ilala,9.39,83,very_low,informal_settlement,13.1,0.553,0.716,0.886,0,9.032170186304704,0.28,6.3
+DSM_059,Pemba Mnazi,Temeke,9.3,84,very_low,log_population_density,16.4,0.797,0.634,0.778,0,10.260077492862155,0.169,5.0
+DSM_028,Kinondoni,Kinondoni,8.67,85,very_low,flood_prone,15.0,0.686,0.652,0.815,0,9.806976652155285,0.386,5.4
+DSM_018,Upanga Magharibi,Ilala,7.04,86,very_low,informal_settlement,11.1,0.645,0.884,0.812,0,9.769956159911606,0.286,5.5
+DSM_041,Ndugumbi,Kinondoni,5.32,87,very_low,log_population_density,14.4,0.768,0.734,0.903,0,10.390993370980501,0.202,4.5
+DSM_050,Kigamboni,Temeke,0.0,88,very_low,log_population_density,12.2,0.692,0.782,0.6,0,10.164273649274849,0.031,4.6

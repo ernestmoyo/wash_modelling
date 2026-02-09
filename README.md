@@ -18,7 +18,80 @@
 
 **DarWASH Risk** is an open-source spatial modelling framework that estimates ward-level enteric disease risk across Dar es Salaam, Tanzania. It links water-service data (DAWASA/DAWASCO), sanitation infrastructure, and settlement context into a single, map-based risk surface that planners and public-health practitioners can act on.
 
-The model produces a **WASH-related enteric risk score** per spatial unit (ward or grid cell), driven by water, sanitation, and hygiene/service variables rather than disease counts alone. The output integrates as a layer in planning dashboards so decision-makers see *where risk is highest* alongside pipes, pumps, and service schemes.
+The model produces a **WASH-related enteric risk score** (0--100) per ward, driven by water, sanitation, and hygiene/service variables. The output integrates as a layer in planning dashboards so decision-makers see *where risk is highest* alongside pipes, pumps, and service schemes.
+
+---
+
+## Demo Results (Simulated Data)
+
+The repository ships with a complete simulated dataset for 88 wards across Dar es Salaam's 5 districts. Below are headline findings from the demonstration run. **All numbers are based on synthetic data** -- real DAWASA, NBS, and DHIS2 data should replace these for operational use (see [ASSUMPTIONS.md](docs/ASSUMPTIONS.md)).
+
+### Risk Distribution
+
+| Risk Category | Wards | Share |
+|---------------|-------|-------|
+| Very High (80--100) | 7 | 8.0% |
+| High (60--80) | 36 | 40.9% |
+| Moderate (40--60) | 8 | 9.1% |
+| Low (20--40) | 17 | 19.3% |
+| Very Low (0--20) | 20 | 22.7% |
+
+### Risk by District
+
+| District | Mean Risk | Highest-Risk Ward | Score |
+|----------|-----------|-------------------|-------|
+| Kigamboni | 77.7 | Mbagala Kuu South | 100.0 |
+| Ubungo | 56.0 | Mburahati | 87.2 |
+| Kinondoni | 50.1 | Manzese | 79.0 |
+| Temeke | 46.5 | Charambe | 91.9 |
+| Ilala | 38.0 | Jangwani | 87.5 |
+
+### Top 10 Priority Wards
+
+| Rank | Ward | District | Risk Score | Primary Driver |
+|------|------|----------|------------|----------------|
+| 1 | Mbagala Kuu South | Kigamboni | 100.0 | Poor sanitation |
+| 2 | Charambe | Temeke | 91.9 | Low water continuity |
+| 3 | Jangwani | Ilala | 87.5 | Flood exposure |
+| 4 | Mburahati | Ubungo | 87.2 | Poor sanitation |
+| 5 | Mbezi East | Ubungo | 86.1 | Poor sanitation |
+| 6 | Kariakoo | Ilala | 82.2 | Flood exposure |
+| 7 | Makuburi East | Ubungo | 80.5 | Low water continuity |
+| 8 | Somangila South | Kigamboni | 79.7 | Low water continuity |
+| 9 | Vijibweni South | Kigamboni | 79.3 | Poor sanitation |
+| 10 | Manzese | Kinondoni | 79.0 | Flood exposure |
+
+### What Drives Risk?
+
+The model identifies the **primary risk driver** for each ward -- the single WASH factor contributing most to that ward's risk score:
+
+| Driver | Wards Affected |
+|--------|---------------|
+| Flood exposure | 19 (21.6%) |
+| Poor sanitation | 16 (18.2%) |
+| High population density | 15 (17.0%) |
+| Low water continuity | 14 (15.9%) |
+| Informal settlement | 9 (10.2%) |
+| Poor FSM access | 8 (9.1%) |
+| Low piped coverage | 7 (8.0%) |
+
+### Intervention Scenarios
+
+Three "what-if" scenarios show modelled risk reduction if specific interventions were implemented:
+
+| Scenario | Description | Wards Targeted | Mean Risk Reduction |
+|----------|-------------|---------------|---------------------|
+| A | Improve water continuity to 16 hrs/day (wards currently <8 hrs) | 32 | **22.1%** |
+| B | Upgrade sanitation to 80% improved (wards currently <50%) | 45 | **21.4%** |
+| C | Combined WASH package (A + B together) | 49 | **43.3%** |
+
+The combined intervention (Scenario C) nearly halves the average risk score across targeted wards, with some wards seeing up to 100% reduction.
+
+### Model Validation
+
+Risk score vs. simulated diarrhoeal consultation rate: **r = 0.958**. This strong correlation confirms the index captures the disease burden patterns embedded in the data.
+
+---
 
 ## Why This Exists
 
@@ -45,7 +118,6 @@ This project bridges that gap by:
 ### Prerequisites
 
 - Python 3.10+
-- GDAL/OGR (for spatial data processing)
 - Git
 
 ### Installation
@@ -55,98 +127,66 @@ This project bridges that gap by:
 git clone https://github.com/ernestmoyo/wash_modelling.git
 cd wash_modelling
 
-# Create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate   # Windows
-
-# Install the package in development mode
-pip install -e ".[dev]"
+# Install core dependencies
+pip install geopandas shapely numpy pandas matplotlib
 ```
 
-### Run the Pipeline
+### Try It Yourself (3 Steps)
 
 ```bash
-# 1. Validate and prepare raw data
-darwash data prepare --config config/dar_default.yaml
+# Step 1: Generate the simulated Dar es Salaam dataset (88 wards, 5 districts)
+python scripts/generate_synthetic_data.py
 
-# 2. Build covariates for each spatial unit
-darwash covariates build --config config/dar_default.yaml
+# Step 2: Run the risk analysis (builds risk surface + 3 intervention scenarios)
+python scripts/run_risk_analysis.py
 
-# 3. Fit the risk model
-darwash model fit --config config/dar_default.yaml
-
-# 4. Generate risk surface outputs
-darwash model predict --output-dir outputs/
-
-# 5. Export dashboard-ready tiles
-darwash export tiles --format geojson --output-dir outputs/tiles/
+# Step 3: Open the presentation notebook
+jupyter lab notebooks/00_dar_wash_risk_presentation.ipynb
 ```
 
-### Explore Interactively
+After Step 2, you'll find these outputs in `outputs/`:
 
-```bash
-# Launch the scenario explorer notebook
-jupyter lab notebooks/01_scenario_explorer.ipynb
-```
+| File | Description |
+|------|-------------|
+| `risk_surface.geojson` | Ward polygons with risk scores -- load in QGIS or any web map |
+| `risk_summary.csv` | Tabular risk scores, ranks, categories, and drivers for all 88 wards |
+| `scenario_results.csv` | Baseline vs. scenario risk for each ward under 3 interventions |
+| `top_priority_wards.csv` | Top 20 highest-risk wards with full details |
+
+### Using Real Data
+
+To replace simulated data with actual DAWASA/NBS/DHIS2 data:
+
+1. Place your ward boundary shapefile in `data/raw/dar_wards.gpkg`
+2. Prepare CSV files matching the format in `data/simulated/` (see [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md))
+3. Update paths in `config/dar_default.yaml`
+4. Run the pipeline as above
 
 ## Project Structure
 
 ```
 wash_modelling/
 |-- config/                  # YAML configuration files
-|   |-- dar_default.yaml     # Default Dar es Salaam config
-|   +-- schema.yaml          # Config validation schema
+|   +-- dar_default.yaml     # Default Dar es Salaam config
 |-- data/
-|   |-- raw/                 # Unmodified source data (git-ignored)
-|   |-- processed/           # Cleaned, aligned spatial datasets
-|   +-- external/            # Third-party reference datasets
+|   |-- simulated/           # Synthetic demo data (88 wards)
+|   |-- raw/                 # Your real data goes here (git-ignored)
+|   +-- processed/           # Cleaned, aligned datasets
 |-- docs/
 |   |-- ARCHITECTURE.md      # System design and data flow
+|   |-- ASSUMPTIONS.md       # Simulated data assumptions (important!)
 |   |-- DATA_DICTIONARY.md   # Variable definitions and sources
-|   |-- MODEL_SPECIFICATION.md  # Mathematical model details
+|   |-- MODEL_SPECIFICATION.md  # Full mathematical model details
 |   +-- DEPLOYMENT.md        # Dashboard integration guide
 |-- notebooks/
-|   |-- 01_scenario_explorer.ipynb
-|   |-- 02_model_diagnostics.ipynb
-|   +-- 03_data_exploration.ipynb
-|-- src/
-|   +-- darwash/
-|       |-- __init__.py
-|       |-- cli.py            # Command-line interface
-|       |-- config.py         # Configuration loading/validation
-|       |-- data/
-|       |   |-- __init__.py
-|       |   |-- ingest.py     # Raw data loading
-|       |   |-- prepare.py    # Cleaning and alignment
-|       |   +-- covariates.py # Covariate construction
-|       |-- model/
-|       |   |-- __init__.py
-|       |   |-- spatial.py    # Spatial random effects (ICAR/GP)
-|       |   |-- risk_index.py # Latent risk index builder
-|       |   |-- poisson.py    # Poisson/NB regression
-|       |   +-- scenarios.py  # Intervention scenario engine
-|       |-- export/
-|       |   |-- __init__.py
-|       |   |-- geojson.py    # GeoJSON export
-|       |   |-- tiles.py      # Vector/raster tile generation
-|       |   +-- reports.py    # Summary statistics and tables
-|       +-- viz/
-|           |-- __init__.py
-|           +-- maps.py       # Static map generation
-|-- tests/
-|   |-- conftest.py
-|   |-- test_data/
-|   |-- test_covariates.py
-|   |-- test_model.py
-|   +-- test_export.py
-|-- outputs/                  # Generated outputs (git-ignored)
-|-- .gitignore
-|-- LICENSE
-|-- CONTRIBUTING.md
-|-- CHANGELOG.md
-|-- pyproject.toml
-+-- README.md
+|   +-- 00_dar_wash_risk_presentation.ipynb  # Presentation for officials
+|-- scripts/
+|   |-- generate_synthetic_data.py  # Creates the demo dataset
+|   +-- run_risk_analysis.py        # Runs risk surface + scenarios
+|-- src/darwash/             # Python package (CLI + modular pipeline)
+|-- tests/                   # Test suite
+|-- outputs/                 # Generated risk surfaces (git-ignored)
++-- pyproject.toml           # Package configuration
 ```
 
 ## Model Overview
@@ -158,29 +198,23 @@ The model operates in two modes depending on data availability:
 When ward-level diarrhoeal consultation counts are available:
 
 ```
-Y_{s,t} ~ Poisson(lambda_{s,t})
-log(lambda_{s,t}) = alpha + beta' * X_s + u_s + v_t
+Y_{s,t} ~ NegBin(mu_{s,t}, phi)
+log(mu_{s,t}) = log(E_s) + alpha + beta' * X_s + u_s + v_t
 ```
 
-Where:
-- `Y_{s,t}` = diarrhoea case count in spatial unit `s`, time period `t`
-- `X_s` = covariate vector (continuity, piped coverage, sanitation, density, ...)
-- `u_s` = spatially structured random effect (ICAR prior on ward adjacency graph)
-- `v_t` = temporal random effect
+Where `u_s` is a spatially structured random effect (ICAR/BYM2 prior on ward adjacency) and `v_t` captures seasonal patterns. Fitted via MCMC (PyMC).
 
 ### Mode B -- Latent Risk Index (Data-Scarce)
 
 When health data are weak or unavailable:
 
 ```
-R_s = alpha + beta' * X_s + u_s
+R_s = alpha + beta' * X_s + u_s    (rescaled to 0-100)
 ```
 
-Rescaled to a 0--100 risk index, calibrated against any available disease data.
+Uses evidence-based covariate weights and spatial smoothing. This is what the demo runs.
 
-Both modes produce a ward-level risk surface that can be mapped, ranked, and used for scenario analysis.
-
-See [MODEL_SPECIFICATION.md](docs/MODEL_SPECIFICATION.md) for full mathematical details.
+See [MODEL_SPECIFICATION.md](docs/MODEL_SPECIFICATION.md) for full mathematical details, priors, inference, and diagnostics.
 
 ## Data Sources
 
@@ -195,18 +229,15 @@ See [MODEL_SPECIFICATION.md](docs/MODEL_SPECIFICATION.md) for full mathematical 
 
 See [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) for complete variable definitions and access guidance.
 
-## Dashboard Integration
+## Documentation
 
-DarWASH Risk outputs are designed for direct integration into web-based planning dashboards:
-
-- **GeoJSON** for Leaflet/Mapbox GL overlays.
-- **GeoTIFF** for QGIS and raster-based analysis.
-- **Vector tiles (PMTiles)** for performant web rendering at scale.
-- **CSV/Parquet** summary tables for tabular dashboards.
-
-The scenario explorer can be embedded as an interactive panel, allowing planners to toggle interventions and see modelled risk changes in real time.
-
-See [DEPLOYMENT.md](docs/DEPLOYMENT.md) for integration details.
+| Document | Description |
+|----------|-------------|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Pipeline design, data flow, technology choices |
+| [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) | Every assumption behind the simulated data |
+| [DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) | Variable definitions, sources, and formats |
+| [MODEL_SPECIFICATION.md](docs/MODEL_SPECIFICATION.md) | Mathematical model, priors, inference, diagnostics |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Dashboard integration (Leaflet, Mapbox, QGIS) |
 
 ## Contributing
 
@@ -215,8 +246,8 @@ We actively welcome contributions from WASH specialists, spatial epidemiologists
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 Priority areas for contribution:
-- Ward-level WASH data for Dar es Salaam
-- Validation datasets (health facility diarrhoea records)
+- Ward-level WASH data for Dar es Salaam (water continuity, piped coverage, sanitation type)
+- Validation datasets (health facility diarrhoea records from DHIS2)
 - Spatial model improvements (alternative priors, non-stationary effects)
 - Dashboard frontend components
 - Documentation and translation (Swahili)

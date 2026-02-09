@@ -1,0 +1,21 @@
+ward_id,ward_name,district,risk_score,risk_rank,risk_category,primary_driver,continuity_hours,piped_coverage,improved_sanitation_share,fsm_access_score,informal_settlement,log_population_density,flood_prone,diarrhoea_rate_per_1000
+DSM_069,Mbagala Kuu South,Kigamboni,100.0,1,very_high,improved_sanitation_share,6.7,0.1,0.152,0.4,1,10.31606067210367,0.494,25.1
+DSM_047,Charambe,Temeke,91.88,2,very_high,continuity_hours,3.7,0.1,0.171,0.546,1,10.001385290812587,0.467,23.0
+DSM_005,Jangwani,Ilala,87.55,3,very_high,flood_prone,7.4,0.271,0.284,0.263,1,10.079958695651907,0.752,18.3
+DSM_081,Mburahati,Ubungo,87.24,4,very_high,improved_sanitation_share,6.1,0.226,0.17,0.0,1,10.141874333263031,0.277,22.6
+DSM_080,Mbezi East,Ubungo,86.1,5,very_high,improved_sanitation_share,6.4,0.208,0.209,0.2,1,10.394610344026251,0.303,20.5
+DSM_006,Kariakoo,Ilala,82.25,6,very_high,flood_prone,6.0,0.198,0.639,0.201,1,10.057495365015475,0.584,20.1
+DSM_078,Makuburi East,Ubungo,80.5,7,very_high,continuity_hours,3.4,0.281,0.299,0.091,1,10.528409424100508,0.316,17.6
+DSM_071,Somangila South,Kigamboni,79.7,8,high,continuity_hours,5.0,0.259,0.359,0.6,1,10.493632545506374,0.305,20.3
+DSM_073,Vijibweni South,Kigamboni,79.29,9,high,improved_sanitation_share,7.4,0.218,0.186,0.014,1,9.772923182515012,0.321,21.2
+DSM_035,Manzese,Kinondoni,78.98,10,high,flood_prone,7.2,0.268,0.428,0.466,1,10.264059891753556,0.527,18.3
+DSM_085,Ubungo,Ubungo,78.89,11,high,continuity_hours,4.5,0.1,0.383,0.045,1,10.206735348092,0.215,19.9
+DSM_034,Makurumla,Kinondoni,78.19,12,high,flood_prone,7.7,0.214,0.61,0.541,1,10.32554753421613,0.576,17.7
+DSM_075,Kibamba East,Ubungo,77.76,13,high,piped_coverage,5.5,0.1,0.197,0.294,1,10.177552329028725,0.252,17.6
+DSM_036,Mbezi,Kinondoni,77.14,14,high,continuity_hours,5.4,0.114,0.217,0.348,1,10.14800112958653,0.411,15.0
+DSM_043,Tandale,Kinondoni,76.8,15,high,continuity_hours,6.6,0.253,0.39,0.508,1,10.360722508129042,0.436,16.8
+DSM_083,Saranga,Ubungo,76.4,16,high,continuity_hours,4.3,0.236,0.469,0.158,1,10.015431350758112,0.304,20.5
+DSM_015,Segerea,Ilala,76.26,17,high,flood_prone,5.5,0.194,0.42,0.828,1,10.134837340397437,0.686,15.8
+DSM_060,Sandali,Temeke,75.55,18,high,flood_prone,8.6,0.291,0.407,0.231,1,10.562457281294487,0.578,13.9
+DSM_053,Makangarawe,Temeke,75.38,19,high,improved_sanitation_share,9.8,0.296,0.153,0.4,1,10.436113806260972,0.505,14.6
+DSM_044,Azimio,Temeke,74.58,20,high,improved_sanitation_share,9.5,0.429,0.152,0.1,1,10.603734470211297,0.303,15.3
